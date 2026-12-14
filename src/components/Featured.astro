@@ -24,14 +24,21 @@ const featured = designs.slice(0, 6);
           data-title={d.alt}
           aria-label={`Open ${d.alt}`}
         >
-          <img src={d.image} alt={d.alt} loading="lazy" />
-          <span class="overlay">
-            <span class="label">
-              {d.alt}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 3h6v6M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6" />
-              </svg>
+          <span class="thumb">
+            <img src={d.image} alt={d.alt} loading="lazy" decoding="async" />
+            <span class="overlay" aria-hidden="true">
+              <span class="overlay-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6" />
+                </svg>
+              </span>
             </span>
+          </span>
+          <span class="design-meta">
+            <span class="design-name">{d.alt}</span>
+            <svg class="design-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
           </span>
         </button>
       ))}

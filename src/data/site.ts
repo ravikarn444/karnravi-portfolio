@@ -43,26 +43,26 @@ export type Design = {
 export const designs: Design[] = [
   { image: '/Design%20Work/Yaab.png', alt: 'YAAB logo' },
   { image: '/Design%20Work/Artboard%201.png', alt: 'Design artwork' },
-  { image: '/Design%20Work/Poster.png', alt: 'Poster design' },
-  { image: '/Design%20Work/Poster%202.png', alt: 'Poster design 2' },
-  { image: '/Design%20Work/Ticketing%20app.png', alt: 'Ticketing app UI' },
+  { image: '/optimized/poster.jpg', alt: 'Poster design' },
+  { image: '/optimized/poster-2.jpg', alt: 'Poster design 2' },
+  { image: '/optimized/ticketing-app.jpg', alt: 'Ticketing app UI' },
   {
-    image: '/Design%20Work/Leadership%20Transition%20Handover%20Guide.png',
+    image: '/optimized/leadership-transition-handover-guide.jpg',
     alt: 'Leadership Transition Handover Guide',
     link: 'https://www.yuwa.org.np/uploads/files/resource/resource_file/176898599219253.pdf',
   },
   {
-    image: '/Design%20Work/Annual%20Report.png',
+    image: '/optimized/annual-report.jpg',
     alt: 'Annual Report',
     link: 'https://www.yuwa.org.np/uploads/files/report/report_file/176898611777541.pdf',
   },
   { image: '/Design%20Work/UI1.png', alt: 'UI design' },
-  { image: '/Design%20Work/Shoe%20app.png', alt: 'Shoe app UI' },
-  { image: '/Design%20Work/Banner%201.png', alt: 'Banner design' },
-  { image: '/Design%20Work/Sticker.png', alt: 'Sticker design' },
-  { image: '/Design%20Work/YALC%20Tshirt.png', alt: 'YALC T-shirt design' },
+  { image: '/optimized/shoe-app.jpg', alt: 'Shoe app UI' },
+  { image: '/optimized/banner-1.jpg', alt: 'Banner design' },
+  { image: '/optimized/sticker.jpg', alt: 'Sticker design' },
+  { image: '/optimized/yalc-tshirt.jpg', alt: 'YALC T-shirt design' },
   {
-    image: '/Design%20Work/1.png',
+    image: '/optimized/election-observer.jpg',
     alt: 'Social media design',
     link: 'https://www.instagram.com/p/DTfFbiBDtXZ/?img_index=1',
   },
@@ -221,8 +221,8 @@ export const galleryPhotos: GalleryPhoto[] = [
   { image: '/video-thumbnails/suna-saathi-ep28.jpg', alt: 'Suna Saathi podcast episode still', caption: 'Suna Saathi podcast' },
   { image: '/video-thumbnails/propose-to-the-planet.jpg', alt: 'Propose to the Planet video still', caption: 'Propose to the Planet' },
   { image: '/video-thumbnails/no-shame-just-facts.jpg', alt: 'No Shame, Just Facts video still', caption: 'No Shame, Just Facts' },
-  { image: '/Design%20Work/Podcast%20thumbnail.png', alt: 'Podcast artwork', caption: 'Podcast artwork' },
-  { image: '/Design%20Work/Podcast%20thumbnail%202.png', alt: 'Podcast artwork 2', caption: 'In the studio' },
+  { image: '/optimized/podcast-thumbnail.jpg', alt: 'Podcast artwork', caption: 'Podcast artwork' },
+  { image: '/optimized/podcast-thumbnail-2.jpg', alt: 'Podcast artwork 2', caption: 'In the studio' },
 ];
 
 export const education: string[] = [

@@ -5,11 +5,13 @@ function init() {
   const themeToggle = document.querySelector('[data-theme-toggle]');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   const syncMeta = () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
     if (metaTheme) {
-      metaTheme.setAttribute(
-        'content',
-        root.getAttribute('data-theme') === 'dark' ? '#0b0b0d' : '#fafafa'
-      );
+      metaTheme.setAttribute('content', dark ? '#0b0b0d' : '#fafafa');
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
   };
   syncMeta();
@@ -35,15 +37,20 @@ function init() {
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
   if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
+    const setMenu = (open) => {
+      navLinks.classList.toggle('open', open);
       navToggle.setAttribute('aria-expanded', String(open));
-    });
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
     navLinks.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', () => setMenu(false));
+    });
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('open') && !e.target.closest('.site-nav')) setMenu(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) setMenu(false);
     });
   }
 
@@ -71,20 +78,34 @@ function init() {
     reveals.forEach((el) => el.classList.add('in'));
   }
 
-  /* ---------- Work tabs ---------- */
-  const segBtns = document.querySelectorAll('.seg-btn');
+  /* ---------- Work tabs (ARIA tab pattern, arrow-key navigation) ---------- */
+  const segBtns = [...document.querySelectorAll('.seg-btn')];
   const panels = document.querySelectorAll('.tab-panel');
-  segBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tab = btn.dataset.tab;
-      segBtns.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      panels.forEach((p) => {
-        p.hidden = p.dataset.panel !== tab;
-      });
+  const activateTab = (btn, focus = false) => {
+    const tab = btn.dataset.tab;
+    segBtns.forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p) => {
+      p.hidden = p.dataset.panel !== tab;
+    });
+    if (focus) btn.focus();
+  };
+  segBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = segBtns[(i + 1) % segBtns.length];
+      else if (e.key === 'ArrowLeft') next = segBtns[(i - 1 + segBtns.length) % segBtns.length];
+      else if (e.key === 'Home') next = segBtns[0];
+      else if (e.key === 'End') next = segBtns[segBtns.length - 1];
+      if (next) {
+        e.preventDefault();
+        activateTab(next, true);
+      }
     });
   });
 
@@ -96,13 +117,17 @@ function init() {
     const lbTitle = lightbox.querySelector('.lb-title');
     const cards = document.querySelectorAll('[data-img]');
 
+    const lbCloseBtn = lightbox.querySelector('.lb-close');
+    let lastFocused = null;
     const close = () => {
       lightbox.classList.remove('open');
       document.body.style.overflow = '';
+      if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
     };
 
     cards.forEach((card) => {
       card.addEventListener('click', () => {
+        lastFocused = document.activeElement;
         const src = card.dataset.img;
         const link = card.dataset.link;
         const title = card.dataset.title || 'Design preview';
@@ -121,6 +146,7 @@ function init() {
         }
         lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
+        if (lbCloseBtn) lbCloseBtn.focus({ preventScroll: true });
       });
     });
 
@@ -169,6 +195,7 @@ function init() {
     if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
       navLinks.classList.remove('open');
       navToggle?.setAttribute('aria-expanded', 'false');
+      navToggle?.setAttribute('aria-label', 'Open menu');
     }
   });
 }

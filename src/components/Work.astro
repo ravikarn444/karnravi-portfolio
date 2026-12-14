@@ -16,16 +16,16 @@ import { designs, videos } from '../data/site';
 
     <div class="section-head" style="margin-bottom: 26px;">
       <div class="segmented" role="tablist" aria-label="Work categories">
-        <button class="seg-btn active" data-tab="designs" role="tab" aria-selected="true">
+        <button class="seg-btn active" id="tab-designs" data-tab="designs" role="tab" aria-selected="true" aria-controls="panel-designs">
           Designs <span class="count">{designs.length}</span>
         </button>
-        <button class="seg-btn" data-tab="videos" role="tab" aria-selected="false">
+        <button class="seg-btn" id="tab-videos" data-tab="videos" role="tab" aria-selected="false" aria-controls="panel-videos" tabindex="-1">
           Video <span class="count">{videos.length}</span>
         </button>
       </div>
     </div>
 
-    <div class="tab-panel" data-panel="designs">
+    <div class="tab-panel" id="panel-designs" data-panel="designs" role="tabpanel" aria-labelledby="tab-designs" tabindex="0">
       <div class="gallery">
         {designs.map((d) => (
           <button
@@ -35,24 +35,31 @@ import { designs, videos } from '../data/site';
             data-title={d.alt}
             aria-label={`Open ${d.alt}`}
           >
-            <img src={d.image} alt={d.alt} loading="lazy" />
-            <span class="overlay">
-              <span class="label">
-                {d.alt}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 3h6v6M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6" />
-                </svg>
+            <span class="thumb">
+              <img src={d.image} alt={d.alt} loading="lazy" decoding="async" />
+              <span class="overlay" aria-hidden="true">
+                <span class="overlay-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h6v6M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6" />
+                  </svg>
+                </span>
               </span>
+            </span>
+            <span class="design-meta">
+              <span class="design-name">{d.alt}</span>
+              <svg class="design-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
             </span>
           </button>
         ))}
       </div>
     </div>
 
-    <div class="tab-panel" data-panel="videos" hidden>
+    <div class="tab-panel" id="panel-videos" data-panel="videos" role="tabpanel" aria-labelledby="tab-videos" tabindex="0" hidden>
       <div class="video-grid">
         {videos.map((v) => (
-          <a class="video-card reveal" href={v.href} target="_blank" rel="noopener noreferrer">
+          <a class="video-card reveal" href={v.href} target="_blank" rel="noopener noreferrer" aria-label={`${v.title} — watch on YouTube (opens in a new tab)`}>
             <img src={v.thumbnail} alt={v.title} loading="lazy" />
             <span class="play">
               <span>
