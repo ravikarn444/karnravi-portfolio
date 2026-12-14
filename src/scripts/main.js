@@ -219,6 +219,38 @@ function init() {
     heroMedia.addEventListener('pointerdown', startOrientation);
   }
 
+  /* ---------- Click pop sound (laptop/desktop mouse only) ---------- */
+  if (window.matchMedia('(pointer: fine)').matches) {
+    let audioCtx = null;
+    const pop = () => {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = audioCtx || new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620, t);
+        osc.frequency.exponentialRampToValueAtTime(180, t + 0.07);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.08, t + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.1);
+      } catch (err) {}
+    };
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (e.pointerType === 'mouse') pop();
+      },
+      { passive: true }
+    );
+  }
+
   /* ---------- Copy email ---------- */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
     btn.addEventListener('click', async () => {
