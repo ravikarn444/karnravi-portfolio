@@ -175,6 +175,25 @@ export const about: string[] = [
   'From annual reports and handover guides to reels, posters, and websites, I turn complex ideas into clear visuals and stories that reach people — and start conversations.',
 ];
 
+// About-page intro framing — EDIT YOUR TEXT HERE.
+// Casual, first-person framing (greeting → playful lines → story → downtime).
+// Change any line below and the About page updates; layout stays the same.
+export const aboutIntro = {
+  heading: "hey! I’m Ravi. 👋",
+  tagline: 'what is this, my portfolio?',
+  subline: 'designer & communications storyteller by day 🌞 — photographer, film nerd and café hopper after hours 🌘 (def not a Batman yet 🦇)',
+  paragraphs: [
+    'greetings, visitors! 👋 I’m your friendly neighbourhood designer & communications professional based in Kathmandu, Nepal. My journey started around information management and design — tinkering with how ideas look, read, and travel — before life, like all good projects, took me into campaigns, publications, podcasts, and field stories.',
+    'I’ve worn many hats along the way: from communication & visibility at YUWA alongside the EU, International IDEA, and Plan International Nepal, to now leading digital communication at Aafanta Nepal — social campaigns, videos, and documentation on GBV, human trafficking, and safe migration.',
+    'In my downtime, I fully embrace my inner explorer. I’m usually out with a camera chasing light around Kathmandu, deep into a film or series with music on, or catching up with friends and family over coffee. Whether it’s swapping story ideas, photography tips, or debating the perfect film — let’s nerd out together!',
+  ],
+  funLabels: [
+    '📷 Kathmandu — exploring with a camera',
+    '🎬 Films & music — on repeat',
+    '☕ Friends & family — café time',
+  ],
+};
+
 export const skills: string[] = [
   'Social media & digital campaigns',
   'Video editing & scripting (Premiere Pro, CapCut)',
@@ -190,41 +209,20 @@ export type GalleryPhoto = {
   image: string;
   alt: string;
   caption?: string;
-  tag?: 'work' | 'life';
 };
 
-// About-page photo gallery (auto-scrolling strip).
-// To add your own photos: drop image files into `public/gallery/` and add a
-// line like { image: '/gallery/my-photo.jpg', alt: '...', caption: '...', tag: 'life' }
-// here (`tag: 'life'` for personal photos, `'work'` for professional frames).
+// About-page photo gallery — a small auto-scrolling strip (left to right,
+// pauses on hover). To add your own photos: drop image files into
+// `public/gallery/` and add a line like
+// { image: '/gallery/my-photo.jpg', alt: '...', caption: '...' } here.
 // The first entries below are placeholders from the existing site.
 export const galleryPhotos: GalleryPhoto[] = [
-  { image: '/ravi-portrait.jpg', alt: 'Portrait of Ravi Karn', caption: 'Ravi Karn', tag: 'life' },
-  { image: '/video-thumbnails/suna-saathi-ep28.jpg', alt: 'Suna Saathi podcast episode still', caption: 'Suna Saathi podcast', tag: 'work' },
-  { image: '/video-thumbnails/propose-to-the-planet.jpg', alt: 'Propose to the Planet video still', caption: 'Propose to the Planet', tag: 'work' },
-  { image: '/video-thumbnails/no-shame-just-facts.jpg', alt: 'No Shame, Just Facts video still', caption: 'No Shame, Just Facts', tag: 'work' },
-  { image: '/Design%20Work/Podcast%20thumbnail.png', alt: 'Podcast artwork', caption: 'Podcast artwork', tag: 'work' },
-  { image: '/Design%20Work/Podcast%20thumbnail%202.png', alt: 'Podcast artwork 2', caption: 'In the studio', tag: 'work' },
-];
-
-export type BalanceCard = {
-  title: string;
-  text: string;
-  points: string[];
-};
-
-// About-page "work & play" balance cards.
-export const balanceCards: BalanceCard[] = [
-  {
-    title: 'At work',
-    text: 'Digital & Communication Officer at Aafanta Nepal — leading social campaigns and producing podcasts, videos, and field documentation on GBV, human trafficking, and safe migration. Before that, communication and visibility for YUWA’s ERI-SID programme with the EU, International IDEA, and Plan International Nepal.',
-    points: ['Campaigns & publications', 'Podcasts & video stories', 'Field documentation'],
-  },
-  {
-    title: 'Off work',
-    text: 'Outside work, I’m usually exploring Kathmandu with a camera, deep into a film or series with music on — or catching up with friends and family over coffee. The exploring is where most story ideas begin.',
-    points: ['Photography & exploring', 'Films, series & music', 'Friends, family & café time'],
-  },
+  { image: '/ravi-portrait.jpg', alt: 'Portrait of Ravi Karn', caption: 'Ravi Karn' },
+  { image: '/video-thumbnails/suna-saathi-ep28.jpg', alt: 'Suna Saathi podcast episode still', caption: 'Suna Saathi podcast' },
+  { image: '/video-thumbnails/propose-to-the-planet.jpg', alt: 'Propose to the Planet video still', caption: 'Propose to the Planet' },
+  { image: '/video-thumbnails/no-shame-just-facts.jpg', alt: 'No Shame, Just Facts video still', caption: 'No Shame, Just Facts' },
+  { image: '/Design%20Work/Podcast%20thumbnail.png', alt: 'Podcast artwork', caption: 'Podcast artwork' },
+  { image: '/Design%20Work/Podcast%20thumbnail%202.png', alt: 'Podcast artwork 2', caption: 'In the studio' },
 ];
 
 export const education: string[] = [

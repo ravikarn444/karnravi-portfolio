@@ -252,7 +252,7 @@ button { font: inherit; color: inherit; }
 .photo-gallery::before, .photo-gallery::after { content: ""; position: absolute; top: 0; bottom: 0; width: 90px; z-index: 2; pointer-events: none; }
 .photo-gallery::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
 .photo-gallery::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
-.photo-track { display: flex; width: max-content; animation: scrollx 32s linear infinite; }
+.photo-track { display: flex; width: max-content; animation: scrollx 32s linear infinite; animation-direction: reverse; }
 .photo-gallery:hover .photo-track, .photo-gallery:focus-within .photo-track { animation-play-state: paused; }
 .photo-frame {
   position: relative; flex: none; width: 200px; height: 150px; margin-right: 14px;
@@ -267,34 +267,8 @@ button { font: inherit; color: inherit; }
   overflow: hidden; text-overflow: ellipsis; padding: 4px 10px; border-radius: 999px;
   background: rgba(10, 10, 15, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-.photo-tag {
-  position: absolute; top: 10px; left: 10px; font-size: .66rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: 4px 9px;
-  border-radius: 999px; background: rgba(10, 10, 15, .55);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-
-/* ---------- Work & play balance (About page) ---------- */
-.balance-section { padding: clamp(56px, 7vw, 88px) 0; }
-.balance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.balance-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
-  padding: 28px; box-shadow: var(--shadow-soft);
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
-}
-.balance-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--line-strong); }
-.balance-icon {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px;
-  background: var(--accent-soft); color: var(--accent);
-}
-.balance-icon svg { width: 22px; height: 22px; }
-.balance-card h3 { font-size: 1.28rem; letter-spacing: -.02em; margin-top: 16px; }
-.balance-card p { color: var(--ink-2); font-size: .98rem; margin-top: 10px; }
-.balance-points { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-
 @media (max-width: 720px) {
   .photo-frame { width: 156px; height: 117px; margin-right: 10px; }
-  .balance-grid { grid-template-columns: 1fr; }
 }
 
 /* ---------- Sections ---------- */
@@ -364,6 +338,10 @@ button { font: inherit; color: inherit; }
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .about-lead { margin-top: 18px; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.28; letter-spacing: -0.025em; font-weight: 500; }
+.about-greeting { margin-top: 14px; }
+.about-tagline { margin-top: 16px; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; letter-spacing: -.02em; }
+.about-subline { margin-top: 8px; color: var(--ink-2); font-size: 1.02rem; max-width: 52ch; }
+.about-labels { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .about-body p { margin-top: 18px; color: var(--ink-2); font-size: 1.02rem; max-width: 56ch; }
 .skills-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-soft); }
 .skills-box .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }

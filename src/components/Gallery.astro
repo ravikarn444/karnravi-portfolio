@@ -6,22 +6,11 @@ const duration = Math.max(galleryPhotos.length * 5, 20);
 
 {galleryPhotos.length > 0 && (
   <section class="photo-gallery-section" aria-label="Photo gallery">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Gallery</p>
-          <h2 class="section-title">Work &amp; life, in frames</h2>
-        </div>
-        <p class="section-sub">On the job and off it — a small rolling strip of professional frames and personal moments. Hover to pause and take a closer look.</p>
-      </div>
-    </div>
-
     <div class="photo-gallery">
       <div class="photo-track" style={`animation-duration:${duration}s`}>
         {doubled.map((photo, i) => (
           <figure class="photo-frame" aria-hidden={i >= galleryPhotos.length ? 'true' : undefined}>
             <img src={photo.image} alt={i < galleryPhotos.length ? photo.alt : ''} loading="lazy" decoding="async" />
-            {photo.tag && <span class="photo-tag">{photo.tag === 'life' ? 'Life' : 'Work'}</span>}
             {photo.caption && <figcaption>{photo.caption}</figcaption>}
           </figure>
         ))}

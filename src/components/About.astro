@@ -1,16 +1,23 @@
 ---
-import { about, skills, site } from '../data/site';
-const [lead, ...rest] = about;
+import { aboutIntro, skills, site } from '../data/site';
+const [lead, ...rest] = aboutIntro.paragraphs;
 ---
 
 <section id="about" class="section">
   <div class="wrap about-grid">
     <div>
       <p class="eyebrow">About</p>
-      <h2 class="section-title">Design, video &amp; story —<br />in one place.</h2>
+      <h2 class="section-title about-greeting">{aboutIntro.heading}</h2>
+      <p class="about-tagline">{aboutIntro.tagline}</p>
+      <p class="about-subline">{aboutIntro.subline}</p>
+
       <p class="about-lead">{lead}</p>
       <div class="about-body">
         {rest.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="about-labels" aria-label="Outside work">
+        {aboutIntro.funLabels.map((label) => <span class="chip">{label}</span>)}
       </div>
 
       <div class="about-actions">
