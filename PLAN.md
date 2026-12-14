@@ -1,60 +1,36 @@
-# Rebuild Plan — karnravi.com.np with Astro + GitHub Pages
+# Rebuild Plan — karnravi.com.np (Astro)
 
-## Goal
-Rebuild the existing static portfolio (Ravi Karn) as a clean Astro project
-and deploy it live on GitHub Pages using the custom domain `www.karnravi.com.np`.
+## Status
+- [x] Install Git, Node.js, GitHub CLI
+- [x] Rebuild site in Astro (faithful port of current design)
+- [x] Download all images into `public/`
+- [x] Production build passes
+- [x] Local Git repo + first commit
+- [x] Push to GitHub: `ravikarn444/karnravi-portfolio`
+- [x] GitHub Pages enabled (default URL works)
+- [x] Custom domain `www.karnravi.com.np` set on GitHub Pages
+- [ ] Connect Vercel project to new repo (chosen hosting path)
+- [ ] Verify live site on www.karnravi.com.np
 
----
+## Hosting decision
+The domain's DNS is managed by **Vercel** and the current site is hosted on Vercel.
+We are keeping **Vercel** as the host (Option B):
+- Connect the existing Vercel project (currently on `Portfolio-Updated`) to the new
+  `karnravi-portfolio` repo.
+- No DNS changes needed; the custom domain stays attached.
+- Every push to `main` auto-deploys.
 
-## Phase 0 — Prerequisites (in progress)
-- [ ] Install **Git** (winget)
-- [ ] Install **Node.js LTS** (winget)
-- [ ] Restart terminal so `node`, `npm`, `git` are on PATH
+## Workflow after changes
+```
+# edit files, then:
+git add -A
+git commit -m "update content"
+git push
+```
+Vercel (or GitHub Pages, if re-enabled) rebuilds automatically.
 
-## Phase 1 — Bring in the existing site
-- [ ] Copy raw HTML/CSS/JS + all images into this folder
-      (`ravi.png`, `Design Work/`, `Software image/`, etc.)
-- [ ] I will use the HTML/CSS as the design reference and move images into `public/`
-
-## Phase 2 — Build the Astro project
-- [ ] Scaffold Astro (config, `src/`, `public/`)
-- [ ] Split the page into components:
-      Header / Hero / Software / Designs / Videos / About / Footer
-- [ ] Port styling into `src/styles/global.css`
-- [ ] Store content in `src/data/site.ts` for easy editing
-- [ ] Run `npm run dev` and preview at http://localhost:4321
-- [ ] Verify images, links, mobile responsiveness
-
-## Phase 3 — Push to GitHub
-- [ ] Initialize git repo: `git init`
-- [ ] Create GitHub repo (e.g. `portfolio`)
-- [ ] Add remote and push: `git remote add origin ...` / `git push -u origin main`
-
-## Phase 4 — Deploy to GitHub Pages
-- [ ] Add GitHub Actions workflow (`.github/workflows/deploy.yml`)
-- [ ] Enable Pages: Settings → Pages → Source = GitHub Actions
-- [ ] Add `public/CNAME` containing `www.karnravi.com.np`
-- [ ] Push → site builds & deploys automatically
-
-## Phase 5 — Connect the domain
-- [ ] In your DNS provider for `karnravi.com.np`:
-    - `www` → `CNAME` → `<your-github-username>.github.io`
-    - apex `@` → `A` records:
-      `185.199.108.153`, `185.199.109.153`,
-      `185.199.110.153`, `185.199.111.153`
-    - (optional IPv6 AAAA)
-      `2606:50c0:8000::153`, `2606:50c0:8001::153`,
-      `2606:50c0:8002::153`, `2606:50c0:8003::153`
-- [ ] In GitHub → Settings → Pages → Custom domain: `www.karnravi.com.np`
-- [ ] Tick **Enforce HTTPS** once the certificate is issued
-
-## Phase 6 — Verify
-- [ ] Visit https://www.karnravi.com.np
-- [ ] Confirm HTTPS lock + no broken images/links
-- [ ] (Optional) set `karnravi.com.np` apex to redirect to `www`
-
----
-
-## Notes
-- Astro captures the design once and outputs plain static files — fast + free hosting.
-- Every future change: edit → `git add -A` → `git commit -m "..."` → `git push` → auto-deploy.
+## Files
+- `src/data/site.ts` — all text/content
+- `src/styles/global.css` — design system
+- `src/components/*` — page sections
+- `public/` — images
