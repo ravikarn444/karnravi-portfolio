@@ -185,25 +185,38 @@ function init() {
     });
   }
 
-  /* ---------- Hero photo tilt (follows pointer side) ---------- */
+  /* ---------- Hero photo lean (mobile only: follows phone tilt) ---------- */
   const heroPhoto = document.querySelector('.hero-photo');
   const heroMedia = document.querySelector('.hero-media');
   if (
     heroPhoto &&
     heroMedia &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    window.matchMedia('(pointer: coarse)').matches &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
-    heroMedia.addEventListener('pointermove', (e) => {
-      const rect = heroPhoto.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      const maxTilt = 10;
-      heroPhoto.style.transform = `rotateY(${(px * 2 * maxTilt).toFixed(2)}deg) rotateX(${(-py * 2 * maxTilt).toFixed(2)}deg) scale(1.02)`;
-    });
-    heroMedia.addEventListener('pointerleave', () => {
-      heroPhoto.style.transform = '';
-    });
+    const clamp01 = (v) => Math.min(Math.max(v, -1), 1);
+    let orientationActive = false;
+    const onOrientation = (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      // gamma: left/right lean · beta: forward/back lean (phone held upright ~45°)
+      const rotateY = clamp01(e.gamma / 30) * 10;
+      const rotateX = clamp01((e.beta - 45) / 25) * 8;
+      heroPhoto.style.transform = `rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg) scale(1.02)`;
+    };
+    const startOrientation = async () => {
+      if (orientationActive) return;
+      try {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          const permission = await DeviceOrientationEvent.requestPermission();
+          if (permission !== 'granted') return;
+        }
+        window.addEventListener('deviceorientation', onOrientation);
+        orientationActive = true;
+      } catch (err) {}
+    };
+    startOrientation();
+    // iOS requires a user gesture for sensor permission — first touch on the photo asks.
+    heroMedia.addEventListener('pointerdown', startOrientation);
   }
 
   /* ---------- Copy email ---------- */
