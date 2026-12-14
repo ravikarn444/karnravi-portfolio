@@ -267,8 +267,34 @@ button { font: inherit; color: inherit; }
   overflow: hidden; text-overflow: ellipsis; padding: 4px 10px; border-radius: 999px;
   background: rgba(10, 10, 15, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
+.photo-tag {
+  position: absolute; top: 10px; left: 10px; font-size: .66rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: 4px 9px;
+  border-radius: 999px; background: rgba(10, 10, 15, .55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- Work & play balance (About page) ---------- */
+.balance-section { padding: clamp(56px, 7vw, 88px) 0; }
+.balance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.balance-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 28px; box-shadow: var(--shadow-soft);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+}
+.balance-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--line-strong); }
+.balance-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.balance-icon svg { width: 22px; height: 22px; }
+.balance-card h3 { font-size: 1.28rem; letter-spacing: -.02em; margin-top: 16px; }
+.balance-card p { color: var(--ink-2); font-size: .98rem; margin-top: 10px; }
+.balance-points { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
 @media (max-width: 720px) {
   .photo-frame { width: 156px; height: 117px; margin-right: 10px; }
+  .balance-grid { grid-template-columns: 1fr; }
 }
 
 /* ---------- Sections ---------- */
