@@ -37,33 +37,45 @@ export const software: Software[] = [
 export type Design = {
   image: string;
   alt: string;
+  title?: string;
+  category?: string;
+  featured?: boolean;
   link?: string;
 };
 
 export const designs: Design[] = [
-  { image: '/Design%20Work/Yaab.png', alt: 'YAAB logo' },
-  { image: '/Design%20Work/Artboard%201.png', alt: 'Design artwork' },
-  { image: '/optimized/poster.jpg', alt: 'Poster design' },
-  { image: '/optimized/poster-2.jpg', alt: 'Poster design 2' },
-  { image: '/optimized/ticketing-app.jpg', alt: 'Ticketing app UI' },
+  { image: '/Design%20Work/Yaab.png', alt: 'YAAB logo', title: 'YAAB Logo', category: 'Brand identity' },
+  { image: '/Design%20Work/Artboard%201.png', alt: 'Penguin flat illustration', title: 'Penguin Illustration', category: 'Illustration' },
+  { image: '/optimized/poster.jpg', alt: 'Poster design', title: 'Campaign Poster', category: 'Campaign poster' },
+  { image: '/optimized/poster-2.jpg', alt: 'Poster design 2', title: 'Campaign Poster II', category: 'Campaign poster' },
+  { image: '/optimized/ticketing-app.jpg', alt: 'Ticketing app UI', title: 'Ticketing App', category: 'UI design', featured: true },
   {
     image: '/optimized/leadership-transition-handover-guide.jpg',
     alt: 'Leadership Transition Handover Guide',
+    title: 'Leadership Transition Handover Guide',
+    category: 'Publication',
+    featured: true,
     link: 'https://www.yuwa.org.np/uploads/files/resource/resource_file/176898599219253.pdf',
   },
   {
     image: '/optimized/annual-report.jpg',
     alt: 'Annual Report',
+    title: 'Annual Report',
+    category: 'Publication',
+    featured: true,
     link: 'https://www.yuwa.org.np/uploads/files/report/report_file/176898611777541.pdf',
   },
-  { image: '/Design%20Work/UI1.png', alt: 'UI design' },
-  { image: '/optimized/shoe-app.jpg', alt: 'Shoe app UI' },
-  { image: '/optimized/banner-1.jpg', alt: 'Banner design' },
-  { image: '/optimized/sticker.jpg', alt: 'Sticker design' },
-  { image: '/optimized/yalc-tshirt.jpg', alt: 'YALC T-shirt design' },
+  { image: '/Design%20Work/UI1.png', alt: 'UI design concept', title: 'Interface Concept', category: 'UI design' },
+  { image: '/optimized/shoe-app.jpg', alt: 'Shoe app UI', title: 'Shoe App UI', category: 'UI design' },
+  { image: '/optimized/banner-1.jpg', alt: 'Banner design', title: 'Beyond the Classroom Banner', category: 'Campaign banner' },
+  { image: '/optimized/sticker.jpg', alt: 'Sticker design', title: 'Sticker Design', category: 'Print design' },
+  { image: '/optimized/yalc-tshirt.jpg', alt: 'YALC T-shirt design', title: 'YALC T-shirt', category: 'Apparel design' },
   {
     image: '/optimized/election-observer.jpg',
-    alt: 'Social media design',
+    alt: 'Election observer social media campaign',
+    title: 'Election Observer Campaign',
+    category: 'Social media campaign',
+    featured: true,
     link: 'https://www.instagram.com/p/DTfFbiBDtXZ/?img_index=1',
   },
 ];
@@ -169,6 +181,39 @@ export const experience: Role[] = [
   },
 ];
 
+// Homepage proof + specialization (edit here).
+export const specialties: string[] = [
+  'Development communications',
+  'Publications & reports',
+  'Video & podcasts',
+  'Campaign design',
+];
+
+// Homepage "What I do" services (edit here).
+export type Service = {
+  title: string;
+  text: string;
+  points: string[];
+};
+
+export const services: Service[] = [
+  {
+    title: 'Communications design',
+    text: 'Campaigns and visuals that make development programmes clear, human, and memorable — from social packs to field stories.',
+    points: ['Social campaigns', 'Branding & visibility', 'Posters & banners'],
+  },
+  {
+    title: 'Publications & reports',
+    text: 'Annual reports, guides, and handovers designed to be read and used — not just filed away.',
+    points: ['Annual reports', 'Guidelines & handovers', 'Booklets & fact sheets'],
+  },
+  {
+    title: 'Video & podcasts',
+    text: 'Reels, interviews, and podcast episodes that carry real voices — scripted, edited, and ready to publish.',
+    points: ['Video editing', 'Podcast production', 'Field documentation'],
+  },
+];
+
 export const about: string[] = [
   'I’m Ravi Karn — a designer and communications professional based in Kathmandu, working where design, video, and impact storytelling meet.',
   'As Digital & Communication Officer at Aafanta Nepal, I lead social campaigns and produce podcasts, videos, and field documentation on GBV, human trafficking, and safe migration. Before that, I managed communication and visibility for YUWA’s ERI-SID programme alongside the EU, International IDEA, and Plan International Nepal.',
@@ -179,30 +224,47 @@ export const about: string[] = [
 // Casual, first-person framing (greeting → playful lines → story → downtime).
 // Change any line below and the About page updates; layout stays the same.
 export const aboutIntro = {
-  heading: "hey! I’m Ravi. 👋",
-  tagline: 'what is this, my portfolio?',
-  subline: 'designer & communications storyteller by day 🌞 — photographer, film nerd and café hopper after hours 🌘 (def not a Batman yet 🦇)',
+  heading: 'hey there! I’m Ravi. 👋',
+  // Bold line under the heading.
+  tagline: 'creative communicator by profession, curious about almost everything, and a little bit of everything in between.',
+  // Italic line shown under the photo strip.
+  subline: 'designing things, capturing moments, telling stories, and occasionally figuring out what I’m doing with my life.',
+  welcome: 'welcome to my little corner of the internet!',
   paragraphs: [
-    'greetings, visitors! 👋 I’m your friendly neighbourhood designer & communications professional based in Kathmandu, Nepal. My journey started around information management and design — tinkering with how ideas look, read, and travel — before life, like all good projects, took me into campaigns, publications, podcasts, and field stories.',
-    'I’ve worn many hats along the way: from communication & visibility at YUWA alongside the EU, International IDEA, and Plan International Nepal, to now leading digital communication at Aafanta Nepal — social campaigns, videos, and documentation on GBV, human trafficking, and safe migration.',
-    'In my downtime, I fully embrace my inner explorer. I’m usually out with a camera chasing light around Kathmandu, deep into a film or series with music on, or catching up with friends and family over coffee. Whether it’s swapping story ideas, photography tips, or debating the perfect film — let’s nerd out together!',
+    'I’m a creative professional from Nepal who enjoys turning ideas into visuals and moments into stories. My journey started with technology and Information Management, but somewhere along the way, creativity took over. Plot twist!',
+    'From graphic design and photography to video production, digital campaigns, and storytelling, I’ve explored quite a few creative paths. I’ve had the opportunity to work with organisations like YUWA and Aafanta Nepal, creating content and stories around people, communities, and social change.',
   ],
-  funLabels: [
-    '📷 Kathmandu — exploring with a camera',
-    '🎬 Films & music — on repeat',
-    '☕ Friends & family — café time',
+  outsideHeading: 'outside the creative zone 🎬',
+  outsideParagraphs: [
+    'When I’m not designing or editing, you’ll probably find me with a camera, listening to music, watching movies, travelling, or laughing at a stand-up show. I’m also a regular Netflix explorer (finishing a series is a different story).',
+    'Big fan of good conversations, random adventures, and Friends reruns. Basically, a little Chandler’s humour, Michael Scott’s confidence, and Batman’s disappearing skills.',
   ],
+  nextHeading: 'so, what’s next? 🚀',
+  nextParagraphs: [
+    'Still learning, still exploring, and always looking for the next interesting thing to create.',
+    'Take a look around, explore my work, and feel free to say hello. Who knows? Maybe we’ll create something awesome together.',
+  ],
+  closing: 'stay curious, keep creating, and enjoy the plot. ✌️',
 };
 
+// About-page "Craft & build" pills — short skill/tool labels (edit here).
 export const skills: string[] = [
-  'Social media & digital campaigns',
-  'Video editing & scripting (Premiere Pro, CapCut)',
-  'Publication & report design (InDesign)',
-  'Graphic design for print & digital',
-  'Photography & field documentation',
-  'UI design (Figma)',
-  'Content strategy & storytelling',
-  'Stakeholder communication & event coverage',
+  'Communications design',
+  'Social campaigns',
+  'Publications & reports',
+  'Video editing',
+  'Podcasts',
+  'Photography',
+  'Field documentation',
+  'UI design',
+  'Storytelling',
+  'Premiere Pro',
+  'Photoshop',
+  'Illustrator',
+  'Figma',
+  'InDesign',
+  'CapCut',
+  'Canva',
 ];
 
 export type GalleryPhoto = {
@@ -211,18 +273,21 @@ export type GalleryPhoto = {
   caption?: string;
 };
 
-// About-page photo gallery — a small auto-scrolling strip (left to right,
-// pauses on hover). To add your own photos: drop image files into
-// `public/gallery/` and add a line like
-// { image: '/gallery/my-photo.jpg', alt: '...', caption: '...' } here.
-// The first entries below are placeholders from the existing site.
+// About-page photo strip — small portrait frames scrolling left to right
+// inside the text margins, pausing on hover. To add/replace photos, drop
+// image files into `public/gallery/` and list them here.
 export const galleryPhotos: GalleryPhoto[] = [
-  { image: '/ravi-portrait.jpg', alt: 'Portrait of Ravi Karn', caption: 'Ravi Karn' },
-  { image: '/video-thumbnails/suna-saathi-ep28.jpg', alt: 'Suna Saathi podcast episode still', caption: 'Suna Saathi podcast' },
-  { image: '/video-thumbnails/propose-to-the-planet.jpg', alt: 'Propose to the Planet video still', caption: 'Propose to the Planet' },
-  { image: '/video-thumbnails/no-shame-just-facts.jpg', alt: 'No Shame, Just Facts video still', caption: 'No Shame, Just Facts' },
-  { image: '/optimized/podcast-thumbnail.jpg', alt: 'Podcast artwork', caption: 'Podcast artwork' },
-  { image: '/optimized/podcast-thumbnail-2.jpg', alt: 'Podcast artwork 2', caption: 'In the studio' },
+  { image: '/gallery/photo-01.jpg', alt: 'Ravi Karn smiling outdoors among trees' },
+  { image: '/gallery/photo-02.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-03.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-04.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-05.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-06.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-07.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-08.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-09.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-10.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-11.jpg', alt: 'Ravi Karn' },
 ];
 
 export const education: string[] = [

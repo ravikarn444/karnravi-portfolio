@@ -1,0 +1,28 @@
+---
+import { services } from '../data/site';
+---
+
+<section class="section services-section" aria-label="What I do">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">02 — What I do</p>
+        <h2 class="section-title">Three ways<br />I can help.</h2>
+      </div>
+      <p class="section-sub">Hire me for one of these — or bring a messy brief and we'll shape it together.</p>
+    </div>
+
+    <div class="contact-grid services-grid">
+      {services.map((service, i) => (
+        <article class="contact-card reveal">
+          <span class="cc-num">0{i + 1}</span>
+          <h3>{service.title}</h3>
+          <p>{service.text}</p>
+          <ul class="aside-list service-points">
+            {service.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

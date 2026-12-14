@@ -32,8 +32,8 @@ import { designs, videos } from '../data/site';
             class="design-card reveal"
             data-img={d.image}
             data-link={d.link ?? ''}
-            data-title={d.alt}
-            aria-label={`Open ${d.alt}`}
+            data-title={d.title ?? d.alt}
+            aria-label={`Open ${d.title ?? d.alt}`}
           >
             <span class="thumb">
               <img src={d.image} alt={d.alt} loading="lazy" decoding="async" />
@@ -46,7 +46,10 @@ import { designs, videos } from '../data/site';
               </span>
             </span>
             <span class="design-meta">
-              <span class="design-name">{d.alt}</span>
+              <span class="design-text">
+                {d.category && <span class="design-cat">{d.category}</span>}
+                <span class="design-name">{d.title ?? d.alt}</span>
+              </span>
               <svg class="design-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" />
               </svg>

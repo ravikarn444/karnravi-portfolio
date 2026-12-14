@@ -3,13 +3,15 @@ import { software } from '../data/site';
 const items = [...software, ...software];
 ---
 
-<div class="marquee" aria-label="Tools and software I use">
-  <div class="marquee-track">
-    {items.map((tool) => (
-      <span class="marquee-item">
-        <img src={tool.icon} alt="" loading="lazy" />
-        {tool.name}
-      </span>
-    ))}
+<div class="wrap">
+  <div class="marquee" aria-label="Tools and software I use">
+    <div class="marquee-track">
+      {items.map((tool) => (
+        <span class="marquee-item">
+          <img src={tool.icon} alt="" loading="lazy" decoding="async" />
+          {tool.name}
+        </span>
+      ))}
+    </div>
   </div>
 </div>

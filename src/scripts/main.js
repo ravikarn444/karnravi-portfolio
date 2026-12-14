@@ -29,9 +29,30 @@ function init() {
   /* ---------- Nav: scrolled state + mobile menu ---------- */
   const nav = document.querySelector('.site-nav');
   if (nav) {
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const spreadDistance = 320; // px of scrolling for the gradient to fully spread
+    let ticking = false;
+    const updateHeader = () => {
+      ticking = false;
+      nav.classList.toggle('scrolled', window.scrollY > 8);
+      const progress = reducedMotion
+        ? window.scrollY > 8
+          ? 1
+          : 0
+        : Math.min(Math.max(window.scrollY / spreadDistance, 0), 1);
+      nav.style.setProperty('--spread', progress.toFixed(3));
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateHeader);
+        }
+      },
+      { passive: true }
+    );
+    updateHeader();
   }
 
   const navToggle = document.querySelector('.nav-toggle');
@@ -161,6 +182,27 @@ function init() {
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && lightbox.classList.contains('open')) close();
+    });
+  }
+
+  /* ---------- Hero photo tilt (follows pointer side) ---------- */
+  const heroPhoto = document.querySelector('.hero-photo');
+  const heroMedia = document.querySelector('.hero-media');
+  if (
+    heroPhoto &&
+    heroMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    heroMedia.addEventListener('pointermove', (e) => {
+      const rect = heroPhoto.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      const maxTilt = 10;
+      heroPhoto.style.transform = `rotateY(${(px * 2 * maxTilt).toFixed(2)}deg) rotateX(${(-py * 2 * maxTilt).toFixed(2)}deg) scale(1.02)`;
+    });
+    heroMedia.addEventListener('pointerleave', () => {
+      heroPhoto.style.transform = '';
     });
   }
 

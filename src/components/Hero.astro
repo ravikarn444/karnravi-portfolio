@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, specialties } from '../data/site';
 ---
 
 <section class="hero">
@@ -20,6 +20,10 @@ import { site } from '../data/site';
       </h1>
 
       <p class="lead">{site.tagline}</p>
+
+      <div class="hero-tags" aria-label="Specializations">
+        {specialties.map((s) => <span>{s}</span>)}
+      </div>
 
       <div class="hero-actions">
         <a href="/work" class="btn btn-primary">
@@ -55,8 +59,7 @@ import { site } from '../data/site';
       <div class="hero-photo">
         <img src={site.heroImage} alt={site.name} width="941" height="1672" fetchpriority="high" decoding="async" />
       </div>
-      <span class="float-chip chip-a"><span class="dotm"></span> Adobe Suite</span>
-      <span class="float-chip chip-b"><span class="dotm"></span> Figma · Notion</span>
+      <p class="hero-caption">Ravi Karn · Kathmandu, Nepal</p>
     </div>
   </div>
 </section>

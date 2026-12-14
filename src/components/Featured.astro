@@ -1,28 +1,28 @@
 ---
 import { designs } from '../data/site';
-const featured = designs.slice(0, 6);
+const featured = designs.filter((d) => d.featured).slice(0, 4);
 ---
 
 <section id="featured" class="section">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Selected work</p>
-        <h2 class="section-title">A few things<br />I've made.</h2>
+        <p class="eyebrow">01 — Selected work</p>
+        <h2 class="section-title">Work that<br />worked.</h2>
       </div>
       <p class="section-sub">
-        Brand visuals, publications, and interfaces — a small slice of the full archive.
+        Publications, campaigns, and interfaces for youth and development programmes — picked for outcome, not just looks.
       </p>
     </div>
 
-    <div class="gallery">
+    <div class="gallery featured-grid">
       {featured.map((d) => (
         <button
           class="design-card reveal"
           data-img={d.image}
           data-link={d.link ?? ''}
-          data-title={d.alt}
-          aria-label={`Open ${d.alt}`}
+          data-title={d.title ?? d.alt}
+          aria-label={`Open ${d.title ?? d.alt}`}
         >
           <span class="thumb">
             <img src={d.image} alt={d.alt} loading="lazy" decoding="async" />
@@ -35,7 +35,10 @@ const featured = designs.slice(0, 6);
             </span>
           </span>
           <span class="design-meta">
-            <span class="design-name">{d.alt}</span>
+            <span class="design-text">
+              {d.category && <span class="design-cat">{d.category}</span>}
+              <span class="design-name">{d.title ?? d.alt}</span>
+            </span>
             <svg class="design-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7M9 7h8v8" />
             </svg>
