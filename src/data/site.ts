@@ -186,6 +186,25 @@ export const skills: string[] = [
   'Stakeholder communication & event coverage',
 ];
 
+export type GalleryPhoto = {
+  image: string;
+  alt: string;
+  caption?: string;
+};
+
+// About-page photo gallery (auto-scrolling strip).
+// To add your own photos: drop image files into `public/gallery/` and add a
+// line like { image: '/gallery/my-photo.jpg', alt: '...', caption: '...' }
+// here. The first entries below are placeholders from the existing site.
+export const galleryPhotos: GalleryPhoto[] = [
+  { image: '/ravi-portrait.jpg', alt: 'Portrait of Ravi Karn', caption: 'Ravi Karn' },
+  { image: '/video-thumbnails/suna-saathi-ep28.jpg', alt: 'Suna Saathi podcast episode still', caption: 'Suna Saathi podcast' },
+  { image: '/video-thumbnails/propose-to-the-planet.jpg', alt: 'Propose to the Planet video still', caption: 'Propose to the Planet' },
+  { image: '/video-thumbnails/no-shame-just-facts.jpg', alt: 'No Shame, Just Facts video still', caption: 'No Shame, Just Facts' },
+  { image: '/Design%20Work/Podcast%20thumbnail.png', alt: 'Podcast artwork', caption: 'Podcast artwork' },
+  { image: '/Design%20Work/Podcast%20thumbnail%202.png', alt: 'Podcast artwork 2', caption: 'In the studio' },
+];
+
 export const education: string[] = [
   'Bachelor’s in Information Management — Birgunj Public College',
   'Management (+2) — Birgunj Public College',

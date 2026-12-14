@@ -1,0 +1,30 @@
+---
+import { galleryPhotos } from '../data/site';
+const doubled = [...galleryPhotos, ...galleryPhotos];
+const duration = Math.max(galleryPhotos.length * 5, 20);
+---
+
+{galleryPhotos.length > 0 && (
+  <section class="photo-gallery-section" aria-label="Photo gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Gallery</p>
+          <h2 class="section-title">Moments &amp; frames</h2>
+        </div>
+        <p class="section-sub">A small rolling strip of photos from work and the field. Hover to pause and take a closer look.</p>
+      </div>
+    </div>
+
+    <div class="photo-gallery">
+      <div class="photo-track" style={`animation-duration:${duration}s`}>
+        {doubled.map((photo, i) => (
+          <figure class="photo-frame" aria-hidden={i >= galleryPhotos.length ? 'true' : undefined}>
+            <img src={photo.image} alt={i < galleryPhotos.length ? photo.alt : ''} loading="lazy" decoding="async" />
+            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
