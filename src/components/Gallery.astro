@@ -8,10 +8,10 @@ const duration = Math.max(galleryPhotos.length * 5, 20);
   <section class="photo-gallery-section" aria-label="Photo gallery">
     <div class="wrap">
       <div class="photo-gallery">
-        <div class="photo-track" style={`animation-duration:${duration}s`}>
+        <div class="photo-track" data-duration={duration}>
           {doubled.map((photo, i) => (
             <figure class="photo-frame" aria-hidden={i >= galleryPhotos.length ? 'true' : undefined}>
-              <img src={photo.image} alt={i < galleryPhotos.length ? photo.alt : ''} loading="lazy" decoding="async" />
+              <img src={photo.image} alt={i < galleryPhotos.length ? photo.alt : ''} loading="lazy" decoding="async" draggable={false} />
               {photo.caption && <figcaption>{photo.caption}</figcaption>}
             </figure>
           ))}

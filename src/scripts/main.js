@@ -185,6 +185,150 @@ function init() {
     });
   }
 
+  /* ---------- About photo strip: auto-scroll (same speed as before) + drag/scrub ---------- */
+  const strip = document.querySelector('.photo-gallery');
+  const stripTrack = document.querySelector('.photo-track');
+  if (strip && stripTrack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const durationSec = parseFloat(stripTrack.dataset.duration) || 55;
+    let half = stripTrack.scrollWidth / 2;
+    let offset = 0;
+    let dragging = false;
+    let hovering = false;
+    let lastX = 0;
+    let lastTime = performance.now();
+    let dragVelocity = 0; // px per ms, smoothed
+    let momentum = 0; // px per ms after a throw/flick
+    let lastMoveTime = 0;
+
+    /* Scrolling sound: little pops triggered every ~70px travelled while dragging/throwing */
+    let scrollCtx = null;
+    let popAccum = 0;
+    const ensureScrollSound = () => {
+      try {
+        if (scrollCtx) {
+          if (scrollCtx.state === 'suspended') scrollCtx.resume();
+          return;
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        scrollCtx = new AC();
+      } catch (err) {}
+    };
+    const playScrollPop = (speed) => {
+      try {
+        if (!scrollCtx) return;
+        const t = scrollCtx.currentTime;
+        const osc = scrollCtx.createOscillator();
+        const gain = scrollCtx.createGain();
+        const base = 420 + Math.random() * 260;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base, t);
+        osc.frequency.exponentialRampToValueAtTime(160, t + 0.06);
+        const vol = 0.04 + Math.min(Math.abs(speed) / 2.5, 1) * 0.07;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+        osc.connect(gain).connect(scrollCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      } catch (err) {}
+    };
+    const maybePop = (distancePx, speed) => {
+      popAccum += Math.abs(distancePx);
+      if (popAccum >= 70) {
+        popAccum = 0;
+        playScrollPop(speed);
+      }
+    };
+
+    const wrapOffset = () => {
+      if (half > 0) offset = ((offset % half) + half) % half;
+    };
+    const applyStrip = () => {
+      if (half > 0) stripTrack.style.transform = `translate3d(${-half + offset}px, 0, 0)`;
+    };
+    const tickStrip = (now) => {
+      const dt = now - lastTime;
+      lastTime = now;
+      if (!dragging && half > 0) {
+        if (momentum !== 0) {
+          offset += momentum * dt;
+          maybePop(momentum * dt, momentum);
+          momentum *= Math.exp(-dt / 420); // glide friction
+          if (Math.abs(momentum) < 0.02) momentum = 0;
+          wrapOffset();
+        } else if (!hovering) {
+          offset += (dt / 1000) * (half / durationSec);
+          wrapOffset();
+        }
+      }
+      applyStrip();
+      requestAnimationFrame(tickStrip);
+    };
+
+    strip.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') hovering = true;
+    });
+    strip.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') hovering = false;
+      if (dragging) {
+        dragging = false;
+        if (Math.abs(dragVelocity) > 0.12) momentum = dragVelocity;
+        dragVelocity = 0;
+        strip.classList.remove('dragging');
+      }
+    });
+    strip.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      hovering = false;
+      momentum = 0;
+      dragVelocity = 0;
+      popAccum = 0;
+      lastMoveTime = performance.now();
+      ensureScrollSound();
+      lastX = e.clientX;
+      strip.classList.add('dragging');
+      try {
+        strip.setPointerCapture(e.pointerId);
+      } catch (err) {}
+    });
+    strip.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      const now = performance.now();
+      const dt = now - lastMoveTime;
+      if (dt >= 1) {
+        dragVelocity = dragVelocity * 0.65 + (dx / dt) * 0.35;
+        lastMoveTime = now;
+      }
+      offset += dx; // drag right moves photos right, drag left moves them left
+      maybePop(dx, dragVelocity);
+      wrapOffset();
+      applyStrip();
+    });
+    const endDrag = (e) => {
+      dragging = false;
+      hovering = e && e.pointerType === 'mouse';
+      if (Math.abs(dragVelocity) > 0.12) momentum = dragVelocity; // throw: glide freely
+      dragVelocity = 0;
+      strip.classList.remove('dragging');
+    };
+    strip.addEventListener('pointerup', endDrag);
+    strip.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener('resize', () => {
+      half = stripTrack.scrollWidth / 2;
+      wrapOffset();
+      applyStrip();
+    });
+    applyStrip();
+    requestAnimationFrame((now) => {
+      lastTime = now;
+      requestAnimationFrame(tickStrip);
+    });
+  }
+
   /* ---------- Hero photo lean (mobile only: follows phone tilt) ---------- */
   const heroPhoto = document.querySelector('.hero-photo');
   const heroMedia = document.querySelector('.hero-media');
