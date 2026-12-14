@@ -1,0 +1,23 @@
+---
+const links = [
+  { href: '#hero', label: 'Home' },
+  { href: '#software', label: 'Software' },
+  { href: '#designs-section', label: 'Designs' },
+  { href: '#videos-section', label: 'Edited Videos' },
+  { href: '#about', label: 'About' },
+];
+---
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="logo">RK<span class="dot">.</span></a>
+    <ul class="nav-links">
+      {links.map((link) => (
+        <li><a href={link.href}>{link.label}</a></li>
+      ))}
+    </ul>
+    <div class="hamburger">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+</nav>

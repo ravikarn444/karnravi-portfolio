@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="hero" class="hero">
+  <div class="hero-container">
+    <div class="hero-content fade-in-up">
+      <p class="greeting">Hello, I'm</p>
+      <h1 class="hero-title">Ravi <span>Karn</span></h1>
+      <h2 class="hero-subtitle">{site.role}</h2>
+      <p class="hero-description">{site.tagline}</p>
+      <div class="hero-cta">
+        <a href="#designs-section" class="btn btn-primary">
+          Check out my designs <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper fade-in-left">
+      <div class="hero-image-bg"></div>
+      <img src={site.heroImage} alt={site.name} class="hero-image" />
+    </div>
+  </div>
+
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+</section>

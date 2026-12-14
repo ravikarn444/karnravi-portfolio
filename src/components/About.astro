@@ -1,0 +1,23 @@
+---
+import { about, skills } from '../data/site';
+---
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content fade-in-left">
+        <h2 class="section-title">About <span class="highlight">Me</span></h2>
+        {about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="skills-content fade-in-right">
+        <h2 class="section-title">My <span class="highlight">Skills</span></h2>
+        <ul class="skills-list">
+          {skills.map((skill) => (
+            <li><i class="fas fa-check-circle"></i> {skill}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

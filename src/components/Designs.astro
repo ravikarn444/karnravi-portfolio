@@ -1,0 +1,25 @@
+---
+import { designs } from '../data/site';
+---
+
+<section id="designs-section" class="section bg-alt">
+  <div class="container fade-in">
+    <h2 class="section-title">Selected <span class="highlight">Designs</span></h2>
+    <p class="section-subtitle">
+      A collection of my recent creative works and projects.
+    </p>
+
+    <div class="portfolio-grid">
+      {designs.map((design) => (
+        <div
+          class="portfolio-item"
+          data-modal="true"
+          data-link={design.link ?? '#'}
+        >
+          <img src={design.image} alt={design.alt} loading="lazy" />
+          <div class="portfolio-overlay"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
