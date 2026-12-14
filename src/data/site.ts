@@ -3,13 +3,14 @@
 export const site = {
   name: 'Ravi Karn',
   logo: 'RK.',
-  role: 'Designer and Creative Professional',
+  role: 'Designer & Communications Professional',
   tagline:
-    "I'm a designer and creative professional with a passion for creating engaging and visually stunning experiences. I enjoy editing videos, designing experiences, and telling stories through data and art.",
-  heroImage: '/ravi.png',
+    "I'm a designer and communications professional crafting campaigns, publications, and video stories for development initiatives across Nepal — with a focus on inclusion, youth, and positive social change.",
+  currently: 'Digital & Communication Officer',
+  heroImage: '/ravi-portrait.jpg',
   location: 'Kathmandu, Nepal',
   phone: '+977 9824289055',
-  email: 'ravikarn444@gmail.com',
+  email: 'ravikarn.work@gmail.com',
   socials: {
     linkedin: 'https://www.linkedin.com/in/ravi-karn-576733231/',
     instagram: 'https://www.instagram.com/design.ravii/',
@@ -23,6 +24,7 @@ export type Software = {
 
 export const software: Software[] = [
   { name: 'Photoshop', icon: 'https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg' },
+  { name: 'Illustrator', icon: 'https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg' },
   { name: 'Lightroom', icon: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Adobe_Photoshop_Lightroom_CC_logo.svg' },
   { name: 'Canva', icon: '/Software%20image/canva.svg' },
   { name: 'Premiere Pro', icon: 'https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg' },
@@ -69,34 +71,131 @@ export const designs: Design[] = [
 export type Video = {
   thumbnail: string;
   title: string;
+  channel: string;
   href: string;
 };
 
 export const videos: Video[] = [
   {
-    thumbnail: '/Design%20Work/Podcast%20thumbnail.png',
-    title: 'Documentary Short',
+    thumbnail: '/video-thumbnails/propose-to-the-planet.jpg',
+    title: 'Propose to the Planet',
+    channel: 'YUWA · Climate campaign',
     href: 'https://youtu.be/OKcY3WjlLVU',
   },
   {
-    thumbnail: '/Design%20Work/Podcast%20thumbnail%202.png',
-    title: 'Social Media Reel',
+    thumbnail: '/video-thumbnails/no-shame-just-facts.jpg',
+    title: 'No Shame, Just Facts',
+    channel: 'YUWA · Youth talk',
     href: 'https://youtu.be/JLkIDMS1H-c',
+  },
+  {
+    thumbnail: '/video-thumbnails/suna-saathi-ep28.jpg',
+    title: 'Suna Saathi — Ep. 28',
+    channel: 'Plan International Nepal',
+    href: 'https://youtu.be/A6WDk8iMvd4',
+  },
+];
+
+export type RoleLink = {
+  label: string;
+  href: string;
+};
+
+export type Role = {
+  title: string;
+  org: string;
+  period: string;
+  current?: boolean;
+  points: string[];
+  links?: RoleLink[];
+};
+
+export const experience: Role[] = [
+  {
+    title: 'Digital & Communication Officer',
+    org: 'Aafanta Nepal',
+    period: 'Sep 2026 — Present',
+    current: true,
+    points: [
+      'Leading social campaigns, reels, and awareness content on GBV, human trafficking, and safe migration.',
+      'Producing podcasts, video, and field documentation — from interviews to success stories.',
+      'Designing branding and visibility materials, and managing social platforms and META accounts.',
+    ],
+  },
+  {
+    title: 'Communication, Documentation & Learning Assistant',
+    org: 'YUWA',
+    period: 'Mar 2025 — Aug 2026',
+    points: [
+      'Managed visibility for ERI-SID and core programmes in partnership with the EU, International IDEA, and Plan International Nepal.',
+      'Designed Annual Report 2025-26, Annual Report 2024-25, and the Leadership Transition Handover Guideline.',
+      'Created content for the CURIeA Cohort, edited podcasts, and kept YUWA’s website current.',
+    ],
+    links: [
+      { label: 'Annual Report', href: 'https://www.yuwa.org.np/uploads/files/report/report_file/176898611777541.pdf' },
+      { label: 'Handover Guideline', href: 'https://www.yuwa.org.np/uploads/files/resource/resource_file/176898599219253.pdf' },
+      { label: 'Campaign film', href: 'https://youtu.be/OKcY3WjlLVU' },
+    ],
+  },
+  {
+    title: 'QA Intern',
+    org: 'Bidhee Pvt. Ltd.',
+    period: 'Nov 2024 — Feb 2025',
+    points: [
+      'Tested web and software products, documented bugs, and shared clear feedback with the development team.',
+      'Applied QA standards and testing workflows in a professional tech environment.',
+    ],
+  },
+  {
+    title: 'Campus Director',
+    org: 'Hult Prize — Birgunj Public College',
+    period: 'Aug 2023 — Aug 2024',
+    points: [
+      'Led the on-campus Hult Prize programme with the Hult Prize Foundation and Education First.',
+      'Mentored student teams through ideation, pitching, and early-stage venture development.',
+    ],
+  },
+  {
+    title: 'Youth Champion',
+    org: 'YUWA — Youth Access Project',
+    period: 'Aug 2023 — Jun 2024',
+    points: [
+      'Promoted youth-friendly access to SRHR information and safe abortion services in Birgunj.',
+      'Facilitated community sessions and created digital content to reduce stigma.',
+    ],
+    links: [
+      { label: 'Youth talk film', href: 'https://youtu.be/JLkIDMS1H-c' },
+    ],
   },
 ];
 
 export const about: string[] = [
-  'Hey! I am Ravi Karn, a designer and creative professional who works at the intersection of design, video, and storytelling.',
-  'I transform ideas into engaging visuals, whether it’s designing graphics, crafting publications, editing videos, or building content strategies that connect with people. My work focuses on creating clear, impactful communication through visual design and digital media.',
-  'From graphic design and publication layout to video editing, scripting, and social media content strategy, I enjoy turning complex ideas into compelling visuals and stories that inspire engagement and meaningful conversations.',
+  'I’m Ravi Karn — a designer and communications professional based in Kathmandu, working where design, video, and impact storytelling meet.',
+  'As Digital & Communication Officer at Aafanta Nepal, I lead social campaigns and produce podcasts, videos, and field documentation on GBV, human trafficking, and safe migration. Before that, I managed communication and visibility for YUWA’s ERI-SID programme alongside the EU, International IDEA, and Plan International Nepal.',
+  'From annual reports and handover guides to reels, posters, and websites, I turn complex ideas into clear visuals and stories that reach people — and start conversations.',
 ];
 
 export const skills: string[] = [
-  'Video editing & scripting for videos',
-  'Visual design for social media & campaigns',
-  'Publication and report design (Adobe InDesign)',
-  'Graphic design for digital & print materials',
-  'Social media Management & content creation',
-  'Photography & event documentation',
-  'Designing UI Interface for Mobile',
+  'Social media & digital campaigns',
+  'Video editing & scripting (Premiere Pro, CapCut)',
+  'Publication & report design (InDesign)',
+  'Graphic design for print & digital',
+  'Photography & field documentation',
+  'UI design (Figma)',
+  'Content strategy & storytelling',
+  'Stakeholder communication & event coverage',
+];
+
+export const education: string[] = [
+  'Bachelor’s in Information Management — Birgunj Public College',
+  'Management (+2) — Birgunj Public College',
+];
+
+export const training: string[] = [
+  'Digital Safety & Security — RNW Media & RNTC (with RHRN)',
+  'Capacity Building & Leadership Coaching — Impact Hub Kathmandu',
+  'Fundamentals of UI/UX Design — Coursera',
+  'WordPress — Birgunj Public College',
+  'Assuring Rights & Access to Safe Abortion',
+  'Safe Abortion & SRHR Inception — YUWA',
 ];

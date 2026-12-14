@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout
+  title="Contact — Ravi Karn"
+  description="Get in touch with Ravi Karn for communications, design, video, and collaboration opportunities."
+>
+  <main id="main">
+    <Contact />
+
+    <section class="contact-more">
+      <div class="wrap">
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <span class="cc-num">01</span>
+            <h3>Freelance projects</h3>
+            <p>Campaigns, publications, report design, visual identity, and video edits — with a clear scope and deadline.</p>
+          </article>
+          <article class="contact-card reveal">
+            <span class="cc-num">02</span>
+            <h3>Full-time roles</h3>
+            <p>Communications, digital, or design teams working on development, youth, and social impact.</p>
+          </article>
+          <article class="contact-card reveal">
+            <span class="cc-num">03</span>
+            <h3>Collaborations</h3>
+            <p>Youth programmes, NGOs, and creative teams that need clear visuals and stories that travel.</p>
+          </article>
+        </div>
+
+        <div class="contact-note reveal">
+          <span>Based in Kathmandu, Nepal</span>
+          <span>Usually replies within a day</span>
+          <a href="/ravi-karn-cv.pdf" target="_blank" rel="noopener noreferrer">Download CV →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

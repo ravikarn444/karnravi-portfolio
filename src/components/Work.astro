@@ -1,0 +1,73 @@
+---
+import { designs, videos } from '../data/site';
+---
+
+<section id="work" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Things I've designed<br />and edited.</h2>
+      </div>
+      <p class="section-sub">
+        Brand visuals, publications, UI and video work — crafted with care and attention to detail.
+      </p>
+    </div>
+
+    <div class="section-head" style="margin-bottom: 26px;">
+      <div class="segmented" role="tablist" aria-label="Work categories">
+        <button class="seg-btn active" data-tab="designs" role="tab" aria-selected="true">
+          Designs <span class="count">{designs.length}</span>
+        </button>
+        <button class="seg-btn" data-tab="videos" role="tab" aria-selected="false">
+          Video <span class="count">{videos.length}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="designs">
+      <div class="gallery">
+        {designs.map((d) => (
+          <button
+            class="design-card reveal"
+            data-img={d.image}
+            data-link={d.link ?? ''}
+            data-title={d.alt}
+            aria-label={`Open ${d.alt}`}
+          >
+            <img src={d.image} alt={d.alt} loading="lazy" />
+            <span class="overlay">
+              <span class="label">
+                {d.alt}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6" />
+                </svg>
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="videos" hidden>
+      <div class="video-grid">
+        {videos.map((v) => (
+          <a class="video-card reveal" href={v.href} target="_blank" rel="noopener noreferrer">
+            <img src={v.thumbnail} alt={v.title} loading="lazy" />
+            <span class="play">
+              <span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </span>
+            <span class="meta">
+              <strong>{v.title}</strong>
+              <span>{v.channel}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

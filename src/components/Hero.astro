@@ -2,26 +2,61 @@
 import { site } from '../data/site';
 ---
 
-<section id="hero" class="hero">
-  <div class="hero-container">
-    <div class="hero-content fade-in-up">
-      <p class="greeting">Hello, I'm</p>
-      <h1 class="hero-title">Ravi <span>Karn</span></h1>
-      <h2 class="hero-subtitle">{site.role}</h2>
-      <p class="hero-description">{site.tagline}</p>
-      <div class="hero-cta">
-        <a href="#designs-section" class="btn btn-primary">
-          Check out my designs <i class="fas fa-arrow-right"></i>
+<section class="hero">
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="status-pill">
+        <span class="pulse"></span>
+        {site.currently} — Aafanta Nepal
+      </span>
+
+      <h1 class="display">
+        Designing<br />
+        stories that<br />
+        <span class="em">move</span> people.
+      </h1>
+
+      <p class="lead">{site.tagline}</p>
+
+      <div class="hero-actions">
+        <a href="/work" class="btn btn-primary">
+          View selected work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </a>
+        <a href="/contact" class="btn btn-ghost">Let's talk</a>
       </div>
+
+      <div class="hero-meta">
+        <div>
+          <div class="k">Based in</div>
+          <div class="v">Kathmandu, Nepal</div>
+        </div>
+        <div>
+          <div class="k">Focus</div>
+          <div class="v">Design · Video · Comms</div>
+        </div>
+        <div>
+          <div class="k">Experience</div>
+          <div class="v">3+ years</div>
+        </div>
+      </div>
+
+      <a href="#featured" class="scroll-cue">
+        Scroll to explore <span class="arrow">↓</span>
+      </a>
     </div>
 
-    <div class="hero-image-wrapper fade-in-left">
-      <div class="hero-image-bg"></div>
-      <img src={site.heroImage} alt={site.name} class="hero-image" />
+    <div class="hero-media">
+      <div class="hero-photo">
+        <img src={site.heroImage} alt={site.name} width="941" height="1672" fetchpriority="high" decoding="async" />
+      </div>
+      <span class="float-chip chip-a"><span class="dotm"></span> Adobe Suite</span>
+      <span class="float-chip chip-b"><span class="dotm"></span> Figma · Notion</span>
     </div>
   </div>
-
-  <div class="bg-shape shape-1"></div>
-  <div class="bg-shape shape-2"></div>
 </section>

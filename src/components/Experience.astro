@@ -1,0 +1,63 @@
+---
+import { experience, education, training } from '../data/site';
+---
+
+<section id="experience" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2 class="section-title">Where I've worked<br />and what I've built.</h2>
+      </div>
+      <p class="section-sub">
+        A few years across communications, design, and youth programmes — from annual reports
+        to field documentaries.
+      </p>
+    </div>
+
+    <ol class="timeline">
+      {experience.map((role) => (
+        <li class="timeline-item reveal">
+          <div class="tl-when">
+            <span class="tl-period">{role.period}</span>
+            {role.current && <span class="tl-now">Now</span>}
+          </div>
+          <div class="tl-body">
+            <h3 class="tl-title">{role.title}</h3>
+            <p class="tl-org">{role.org}</p>
+            <ul class="tl-points">
+              {role.points.map((point) => <li>{point}</li>)}
+            </ul>
+            {role.links?.length ? (
+              <div class="tl-links">
+                {role.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="credentials">
+      <div class="cred-col reveal">
+        <p class="k">Education</p>
+        <ul class="aside-list">
+          {education.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="cred-col reveal">
+        <p class="k">Training</p>
+        <ul class="aside-list">
+          {training.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

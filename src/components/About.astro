@@ -1,23 +1,45 @@
 ---
-import { about, skills } from '../data/site';
+import { about, skills, site } from '../data/site';
+const [lead, ...rest] = about;
 ---
 
 <section id="about" class="section">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-content fade-in-left">
-        <h2 class="section-title">About <span class="highlight">Me</span></h2>
-        {about.map((paragraph) => <p>{paragraph}</p>)}
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 class="section-title">Design, video &amp; story —<br />in one place.</h2>
+      <p class="about-lead">{lead}</p>
+      <div class="about-body">
+        {rest.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
-      <div class="skills-content fade-in-right">
-        <h2 class="section-title">My <span class="highlight">Skills</span></h2>
-        <ul class="skills-list">
-          {skills.map((skill) => (
-            <li><i class="fas fa-check-circle"></i> {skill}</li>
-          ))}
-        </ul>
+      <div class="about-actions">
+        <a href="/ravi-karn-cv.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+          </svg>
+          Download CV
+        </a>
+        <a href="/work" class="btn btn-ghost">See my work</a>
       </div>
     </div>
+
+    <aside class="skills-box reveal">
+      <p class="k">Toolkit &amp; skills</p>
+      <div class="skill-chips">
+        {skills.map((skill) => <span class="chip">{skill}</span>)}
+      </div>
+
+      <div class="aside-block">
+        <p class="k">Currently</p>
+        <p class="now-role">{site.currently}</p>
+        <p class="now-org">Aafanta Nepal</p>
+      </div>
+
+      <div class="aside-block">
+        <p class="k">Based in</p>
+        <p class="aside-text">{site.location}</p>
+      </div>
+    </aside>
   </div>
 </section>

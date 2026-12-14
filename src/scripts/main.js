@@ -1,164 +1,176 @@
 function init() {
-  // --- 1. Mobile Navigation Toggle ---
-  const hamburger = document.querySelector('.hamburger');
-  const navLinks = document.querySelector('.nav-links');
+  const root = document.documentElement;
 
-  if (hamburger && navLinks) {
-    hamburger.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      const icon = hamburger.querySelector('i');
-      if (!icon) return;
-      if (navLinks.classList.contains('active')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-times');
-      } else {
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-      }
-    });
-
-    document.querySelectorAll('.nav-links a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (navLinks.classList.contains('active')) {
-          navLinks.classList.remove('active');
-          const icon = hamburger.querySelector('i');
-          if (icon) {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-          }
-        }
-      });
+  /* ---------- Theme toggle ---------- */
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const syncMeta = () => {
+    if (metaTheme) {
+      metaTheme.setAttribute(
+        'content',
+        root.getAttribute('data-theme') === 'dark' ? '#0b0b0d' : '#fafafa'
+      );
+    }
+  };
+  syncMeta();
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      syncMeta();
     });
   }
 
-  // --- 2. Sticky Navigation on Scroll ---
-  const navbar = document.querySelector('.navbar');
-  if (navbar) {
-    const onScroll = () => {
-      if (window.scrollY > 50) navbar.classList.add('scrolled');
-      else navbar.classList.remove('scrolled');
-    };
+  /* ---------- Nav: scrolled state + mobile menu ---------- */
+  const nav = document.querySelector('.site-nav');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
 
-  // --- 3. Scroll Animations (Intersection Observer) ---
-  const animatedElements = document.querySelectorAll(
-    '.fade-in, .fade-in-up, .fade-in-left, .fade-in-right'
-  );
-
-  if ('IntersectionObserver' in window && animatedElements.length) {
-    const scrollObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { root: null, rootMargin: '0px', threshold: 0.15 }
-    );
-    animatedElements.forEach((el) => scrollObserver.observe(el));
-  } else {
-    animatedElements.forEach((el) => el.classList.add('visible'));
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 
-  // Trigger initial hero animation for elements already in viewport
-  setTimeout(() => {
-    document
-      .querySelectorAll('.hero-content.fade-in-up')
-      .forEach((el) => el.classList.add('visible'));
-  }, 100);
-
-  // --- 4. Smooth Scrolling for Anchor Links ---
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (!targetId || targetId === '#') return;
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        const headerOffset = 80;
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+  /* ---------- Scroll reveal ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    );
+    reveals.forEach((el, i) => {
+      if (!el.style.transitionDelay) {
+        el.style.transitionDelay = (i % 6) * 0.06 + 's';
       }
+      io.observe(el);
+    });
+  } else {
+    reveals.forEach((el) => el.classList.add('in'));
+  }
+
+  /* ---------- Work tabs ---------- */
+  const segBtns = document.querySelectorAll('.seg-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  segBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      segBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.panel !== tab;
+      });
     });
   });
 
-  // --- 5. Active Link Highlighting on Scroll ---
-  const sections = document.querySelectorAll('section');
-  const navItems = document.querySelectorAll('.nav-links a');
-  if (sections.length && navItems.length) {
-    window.addEventListener(
-      'scroll',
-      () => {
-        let current = '';
-        sections.forEach((section) => {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.clientHeight;
-          if (window.pageYOffset >= sectionTop - sectionHeight / 3) {
-            current = section.getAttribute('id');
-          }
-        });
-        navItems.forEach((item) => {
-          item.classList.remove('active');
-          const href = item.getAttribute('href') || '';
-          if (current && href.includes(current)) item.classList.add('active');
-        });
-      },
-      { passive: true }
-    );
-  }
+  /* ---------- Lightbox ---------- */
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    const lbImg = lightbox.querySelector('.lb-img');
+    const lbLink = lightbox.querySelector('.lb-open');
+    const lbTitle = lightbox.querySelector('.lb-title');
+    const cards = document.querySelectorAll('[data-img]');
 
-  // --- 6. Modal Logic for Designs ---
-  const portfolioItems = document.querySelectorAll(
-    '.portfolio-item[data-modal="true"]'
-  );
-  const modal = document.getElementById('design-modal');
+    const close = () => {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    };
 
-  if (modal && portfolioItems.length) {
-    const modalImg = document.getElementById('modal-image');
-    const modalLink = document.getElementById('modal-link');
-    const closeModal = document.querySelector('.close-modal');
-    const imgContainer = document.querySelector('.modal-image-container');
-
-    portfolioItems.forEach((item) => {
-      item.addEventListener('click', () => {
-        const linkUrl = item.getAttribute('data-link') || '#';
-        const cardImg = item.querySelector('img');
-        const imgSrc = cardImg ? cardImg.src : item.getAttribute('data-image');
-
-        if (modalLink) modalLink.href = linkUrl;
-
-        if (imgSrc) {
-          modalImg.src = imgSrc;
-          modalImg.style.display = 'block';
-          if (imgContainer) imgContainer.style.background = 'transparent';
-        } else {
-          modalImg.style.display = 'none';
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const src = card.dataset.img;
+        const link = card.dataset.link;
+        const title = card.dataset.title || 'Design preview';
+        if (lbImg) {
+          lbImg.src = src;
+          lbImg.alt = title;
         }
-
-        modal.classList.add('show');
+        if (lbTitle) lbTitle.textContent = title;
+        if (lbLink) {
+          if (link && link !== '' && link !== '#') {
+            lbLink.href = link;
+            lbLink.style.display = 'inline-flex';
+          } else {
+            lbLink.style.display = 'none';
+          }
+        }
+        lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
       });
     });
 
-    const closeFunc = (e) => {
-      if (e) {
+    lightbox.querySelectorAll('[data-lb-close]').forEach((el) => {
+      el.addEventListener('click', (e) => {
         e.preventDefault();
-        e.stopPropagation();
-      }
-      modal.classList.remove('show');
-      document.body.style.overflow = 'auto';
-    };
-
-    if (closeModal) closeModal.addEventListener('click', closeFunc);
-    window.addEventListener('click', (e) => {
-      if (e.target === modal) closeFunc(e);
+        close();
+      });
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('show')) closeFunc(e);
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) close();
     });
   }
+
+  /* ---------- Copy email ---------- */
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-copy-email');
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        ta.remove();
+      }
+      const label = btn.querySelector('.copy-label');
+      btn.classList.add('copied');
+      if (label) label.textContent = 'Copied!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        if (label) label.textContent = 'Copy email';
+      }, 1800);
+    });
+  });
+
+  /* ---------- Close mobile menu on Escape ---------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      navToggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
 if (document.readyState === 'loading') {
