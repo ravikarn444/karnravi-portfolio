@@ -562,7 +562,11 @@ button { font: inherit; color: inherit; }
 @media (max-width: 980px) {
   .hero-inner { grid-template-columns: 1fr; gap: 48px; }
   .hero-media { width: 300px; max-width: 100%; margin-inline: auto; justify-self: center; }
-  .hero .lead { max-width: 60ch; }
+  .hero-copy { text-align: center; }
+  .hero .lead { max-width: 60ch; margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-meta { justify-content: center; }
+  .hero-tags { justify-content: center; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery > :last-child:nth-child(2n + 1) {
     grid-column: 1 / -1;
@@ -607,8 +611,18 @@ button { font: inherit; color: inherit; }
 @media (max-width: 560px) {
   .gallery { grid-template-columns: 1fr; }
   .gallery > :last-child:nth-child(2n + 1) { grid-column: auto; width: auto; margin-inline: 0; }
+  .display { font-size: 2.3rem; line-height: 1.08; }
+  .hero { padding-top: 104px; }
   .hero-meta { grid-template-columns: 1fr; gap: 14px; }
-  .hero-meta .v { font-size: .84rem; white-space: nowrap; }
-  .status-pill { font-size: .72rem; }
+  .hero-meta .v { font-size: .9rem; }
+  .status-pill { font-size: .72rem; flex-wrap: wrap; justify-content: center; text-align: center; max-width: 100%; }
+  .hero-actions, .cta-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn, .cta-actions .btn { width: 100%; }
+  .scroll-cue { margin-top: 40px; }
+  .section { padding: 56px 0; }
+  .contact-section { padding: 56px 0; }
+  .contact-more { padding-bottom: 56px; }
+  .about-actions, .not-found-actions { flex-direction: column; align-items: stretch; }
+  .about-actions .btn, .not-found-actions .btn { width: 100%; }
   .footer { flex-direction: column; align-items: flex-start; }
 }
