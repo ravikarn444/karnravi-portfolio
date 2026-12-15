@@ -288,6 +288,8 @@ export const galleryPhotos: GalleryPhoto[] = [
   { image: '/gallery/photo-09.jpg', alt: 'Ravi Karn' },
   { image: '/gallery/photo-10.jpg', alt: 'Ravi Karn' },
   { image: '/gallery/photo-11.jpg', alt: 'Ravi Karn' },
+  { image: '/gallery/photo-12.jpg', alt: 'Ravi Karn in sunglasses with snow-capped mountains behind' },
+  { image: '/gallery/photo-13.jpg', alt: 'Ravi Karn standing at a mountain viewpoint with snow-capped peaks behind' },
 ];
 
 export const education: string[] = [
