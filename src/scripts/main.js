@@ -450,8 +450,33 @@ function init() {
   }
 
   /* ---------- Wave emoji (click to wave hello, once per click) ---------- */
+  let waveCtx = null;
+  const playWaveSound = () => {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      waveCtx = waveCtx || new AC();
+      if (waveCtx.state === 'suspended') waveCtx.resume();
+      const start = waveCtx.currentTime;
+      [660, 880, 990].forEach((freq, i) => {
+        const t = start + i * 0.08;
+        const osc = waveCtx.createOscillator();
+        const gain = waveCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.55, t + 0.09);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.09, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+        osc.connect(gain).connect(waveCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.13);
+      });
+    } catch (err) {}
+  };
   document.querySelectorAll('[data-wave]').forEach((el) => {
     el.addEventListener('click', () => {
+      playWaveSound();
       el.classList.remove('waving');
       void el.offsetWidth; // restart animation on repeated clicks
       el.classList.add('waving');
