@@ -18,11 +18,41 @@ function init() {
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('theme', next);
-      } catch (e) {}
-      syncMeta();
+      const applyTheme = () => {
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        syncMeta();
+      };
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Smooth crossfade reveal (reliable in all browsers; no mask/clip that can stall).
+      if (!reducedMotion && typeof document.startViewTransition === 'function') {
+        try {
+          root.classList.add('no-theme-transitions');
+          const cleanup = () => root.classList.remove('no-theme-transitions');
+          const transition = document.startViewTransition(applyTheme);
+          transition.ready
+            .then(() => {
+              document.documentElement.animate(
+                { opacity: ['0', '1'] },
+                {
+                  duration: 450,
+                  easing: 'ease-out',
+                  pseudoElement: '::view-transition-new(root)',
+                }
+              );
+            })
+            .catch(() => {});
+          transition.finished.finally(cleanup);
+          setTimeout(cleanup, 900); // safety: never leave transitions disabled
+        } catch (err) {
+          applyTheme();
+          root.classList.remove('no-theme-transitions');
+        }
+      } else {
+        applyTheme();
+      }
     });
   }
 
@@ -418,6 +448,16 @@ function init() {
       { passive: true }
     );
   }
+
+  /* ---------- Wave emoji (click to wave hello, once per click) ---------- */
+  document.querySelectorAll('[data-wave]').forEach((el) => {
+    el.addEventListener('click', () => {
+      el.classList.remove('waving');
+      void el.offsetWidth; // restart animation on repeated clicks
+      el.classList.add('waving');
+    });
+    el.addEventListener('animationend', () => el.classList.remove('waving'));
+  });
 
   /* ---------- Back to top ---------- */
   document.querySelectorAll('[data-back-top]').forEach((btn) => {

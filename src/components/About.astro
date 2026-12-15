@@ -1,12 +1,13 @@
 ---
 import { aboutIntro, skills, site } from '../data/site';
 import Gallery from './Gallery.astro';
+const headingParts = aboutIntro.heading.split('👋');
 ---
 
 <section id="about" class="section about-section">
   <div class="wrap">
     <p class="eyebrow">About</p>
-    <h2 class="section-title about-greeting">{aboutIntro.heading}</h2>
+    <h2 class="section-title about-greeting">{headingParts[0]}<button class="wave-emoji" type="button" data-wave aria-label="Wave hello" title="Click to wave">👋</button>{headingParts[1]}</h2>
     <p class="about-tagline">{aboutIntro.tagline}</p>
   </div>
 
