@@ -59,18 +59,10 @@ function init() {
   /* ---------- Nav: scrolled state + mobile menu ---------- */
   const nav = document.querySelector('.site-nav');
   if (nav) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const spreadDistance = 320; // px of scrolling for the gradient to fully spread
     let ticking = false;
     const updateHeader = () => {
       ticking = false;
       nav.classList.toggle('scrolled', window.scrollY > 8);
-      const progress = reducedMotion
-        ? window.scrollY > 8
-          ? 1
-          : 0
-        : Math.min(Math.max(window.scrollY / spreadDistance, 0), 1);
-      nav.style.setProperty('--spread', progress.toFixed(3));
     };
     window.addEventListener(
       'scroll',
