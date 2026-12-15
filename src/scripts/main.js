@@ -329,6 +329,30 @@ function init() {
     });
   }
 
+  /* ---------- Hero photo tilt on hover (laptop: tilts toward cursor side) ---------- */
+  const hoverPhoto = document.querySelector('.hero-photo');
+  const hoverMedia = document.querySelector('.hero-media');
+  if (
+    hoverPhoto &&
+    hoverMedia &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    hoverMedia.addEventListener('pointermove', (e) => {
+      // Mouse only (works in PC/desktop previews even if they misreport pointer type);
+      // touch movement is handled by the phone-tilt effect below instead.
+      if (e.pointerType !== 'mouse') return;
+      const rect = hoverPhoto.getBoundingClientRect();
+      const clampHalf = (v) => Math.min(Math.max(v, -0.5), 0.5);
+      const px = clampHalf((e.clientX - rect.left) / rect.width - 0.5);
+      const py = clampHalf((e.clientY - rect.top) / rect.height - 0.5);
+      const maxTilt = 10;
+      hoverPhoto.style.transform = `rotateY(${(px * 2 * maxTilt).toFixed(2)}deg) rotateX(${(-py * 2 * maxTilt).toFixed(2)}deg) scale(1.02)`;
+    });
+    hoverMedia.addEventListener('pointerleave', () => {
+      hoverPhoto.style.transform = '';
+    });
+  }
+
   /* ---------- Hero photo lean (mobile only: follows phone tilt) ---------- */
   const heroPhoto = document.querySelector('.hero-photo');
   const heroMedia = document.querySelector('.hero-media');
@@ -394,6 +418,14 @@ function init() {
       { passive: true }
     );
   }
+
+  /* ---------- Back to top ---------- */
+  document.querySelectorAll('[data-back-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  });
 
   /* ---------- Copy email ---------- */
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
