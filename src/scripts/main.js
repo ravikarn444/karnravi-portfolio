@@ -10,12 +10,13 @@ function init() {
       metaTheme.setAttribute('content', dark ? '#0b0b0d' : '#fafafa');
     }
     if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-checked', String(dark));
       themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
   };
   syncMeta();
   if (themeToggle) {
+    let themeFadeTimer = null;
     themeToggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       const applyTheme = () => {
@@ -25,34 +26,13 @@ function init() {
         } catch (e) {}
         syncMeta();
       };
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Smooth crossfade reveal (reliable in all browsers; no mask/clip that can stall).
-      if (!reducedMotion && typeof document.startViewTransition === 'function') {
-        try {
-          root.classList.add('no-theme-transitions');
-          const cleanup = () => root.classList.remove('no-theme-transitions');
-          const transition = document.startViewTransition(applyTheme);
-          transition.ready
-            .then(() => {
-              document.documentElement.animate(
-                { opacity: ['0', '1'] },
-                {
-                  duration: 450,
-                  easing: 'ease-out',
-                  pseudoElement: '::view-transition-new(root)',
-                }
-              );
-            })
-            .catch(() => {});
-          transition.finished.finally(cleanup);
-          setTimeout(cleanup, 900); // safety: never leave transitions disabled
-        } catch (err) {
-          applyTheme();
-          root.classList.remove('no-theme-transitions');
-        }
-      } else {
-        applyTheme();
-      }
+      // Apply directly (no view-transition crossfade) so the switch knob's
+      // CSS transition visibly slides left <-> right on click. The brief
+      // .theme-switching class fades every color in sync with the slide.
+      root.classList.add('theme-switching');
+      clearTimeout(themeFadeTimer);
+      applyTheme();
+      themeFadeTimer = setTimeout(() => root.classList.remove('theme-switching'), 550);
     });
   }
 
